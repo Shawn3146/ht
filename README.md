@@ -15,6 +15,6 @@
 
 ```cmd
 git clone https://gitee.com/shawn_python/ht.git
-cd htsql
+cd ht
 pip install .
 ```
