@@ -13,6 +13,7 @@
 
 ### 🚀 Install
 
+Use CMD execute.
 ```cmd
 git clone https://gitee.com/shawn_python/ht.git
 cd ht
