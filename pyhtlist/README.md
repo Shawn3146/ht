@@ -21,17 +21,18 @@ pip install .
 
 ### ⚡ Usage
 ```python
-from pyhtlist import connect
+import pyhtlist
 
 def code():
-    n = connect('sql.hil', 'utf-8')
-    n.execute('create table if not exists yyy')
-    n.execute('insert into yyy values (\"kkk \",\"hh     h78\",    777)')
-    n.execute('insert into yyy values (777777, 66666)')
-    n.execute('update yyy set 2 (90, \"777\")')
-    n.execute('select 2 from yyy')
-    print(n.fetchall())
-    n.close()
+    n = pyhtlist.connect('file.hil', 'utf-8')
+    f = n.cursor()
+    f.execute('create table if not exists yyy')
+    f.execute('insert into yyy values (&s, &s, &s)', ('kkk ','hh     h78',    777))
+    f.execute('insert into yyy values (777777, 66666)')
+    f.execute('update yyy set 2 (90, \'777\')')
+    f.execute('select 2 from yyy')
+    print(f.fetchall())
+    f.close()
 
 if __name__ == '__main__':
     code()
