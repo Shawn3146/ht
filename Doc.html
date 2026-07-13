@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyHtList Documentation</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --primary-bg: #eff6ff;
+            --sidebar-bg: #f8fafc;
+            --sidebar-border: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --bg-main: #ffffff;
+            --bg-code: #f1f5f9;
+            --border-code: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-main);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 24px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--text-muted) transparent;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 2px;
+        }
+
+        .sidebar-logo {
+            padding: 0 20px 24px;
+            border-bottom: 1px solid var(--sidebar-border);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-logo p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav .nav-section {
+            padding: 8px 20px 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 6px 20px 6px 24px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .sidebar-nav a:hover {
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .sidebar-nav a.active {
+            color: var(--primary);
+            border-left-color: var(--primary);
+            background: var(--primary-bg);
+            font-weight: 500;
+        }
+
+        .sidebar-nav .nav-sub a {
+            padding-left: 40px;
+            font-size: 13px;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            max-width: 900px;
+            padding: 48px 56px;
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--sidebar-border);
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Code */
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', Consolas, monospace;
+            font-size: 0.875em;
+            background: var(--bg-code);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #1e293b;
+            border: 1px solid var(--border-code);
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px 24px;
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            margin: 20px 0 24px;
+            font-size: 14px;
+            line-height: 1.6;
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', Consolas, monospace;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            border: none;
+            color: inherit;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting for code blocks */
+        .hljs-keyword { color: #c084fc; }
+        .hljs-string { color: #34d399; }
+        .hljs-number { color: #fbbf24; }
+        .hljs-comment { color: #64748b; font-style: italic; }
+        .hljs-function { color: #60a5fa; }
+        .hljs-params { color: #f472b6; }
+        .hljs-built_in { color: #fbbf24; }
+        .hljs-title { color: #60a5fa; }
+        .hljs-attr { color: #f472b6; }
+        .hljs-literal { color: #c084fc; }
+
+        /* Info / Tip Boxes */
+        .info-box {
+            background: var(--primary-bg);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 20px 0;
+        }
+
+        .info-box strong {
+            color: var(--primary-dark);
+        }
+
+        .info-box p {
+            margin-bottom: 0;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 20px 0;
+        }
+
+        .warning-box strong {
+            color: #d97706;
+        }
+
+        .warning-box p {
+            margin-bottom: 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 24px;
+            font-size: 15px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        thead {
+            background: var(--sidebar-bg);
+            border-bottom: 2px solid var(--sidebar-border);
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            letter-spacing: 0.01em;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--sidebar-border);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: var(--primary-bg);
+        }
+
+        /* Method Signature */
+        .method-signature {
+            background: var(--bg-code);
+            border: 1px solid var(--border-code);
+            border-radius: var(--radius);
+            padding: 12px 16px;
+            font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', Consolas, monospace;
+            font-size: 14px;
+            margin: 12px 0 16px;
+            color: #1e293b;
+        }
+
+        .method-signature .keyword { color: #7c3aed; }
+        .method-signature .param { color: #2563eb; }
+        .method-signature .optional { color: #94a3b8; font-style: italic; }
+
+        /* Parameters list */
+        .param-list {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 20px;
+        }
+
+        .param-list li {
+            padding: 8px 0 8px 24px;
+            border-bottom: 1px solid var(--sidebar-border);
+            position: relative;
+        }
+
+        .param-list li:last-child {
+            border-bottom: none;
+        }
+
+        .param-list .param-name {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 15px;
+        }
+
+        .param-list .param-type {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            background: var(--bg-code);
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+
+        .param-list .param-desc {
+            display: block;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            font-size: 15px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: var(--primary-bg);
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+
+        /* License section */
+        .license-box {
+            background: #f8fafc;
+            border: 1px solid var(--sidebar-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .license-box p {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        /* Download section */
+        .download-steps {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+        }
+
+        .download-steps li {
+            counter-increment: step;
+            padding: 12px 0 12px 48px;
+            position: relative;
+            border-bottom: 1px solid var(--sidebar-border);
+        }
+
+        .download-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .download-steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main {
+                padding: 24px 20px;
+            }
+            h1 { font-size: 28px; }
+            h2 { font-size: 22px; }
+            pre { padding: 16px; font-size: 13px; }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Section anchors */
+        .section-anchor {
+            scroll-margin-top: 24px;
+        }
+
+        /* Divider */
+        hr {
+            border: none;
+            border-top: 1px solid var(--sidebar-border);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <h1>PyHtList</h1>
+            <p>Documentation</p>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="nav-section">Getting Started</li>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#quickstart">Quick Start</a></li>
+
+            <li class="nav-section" style="margin-top: 12px;">API Reference</li>
+            <li><a href="#connect-api">connect()</a></li>
+            <li class="nav-sub"><a href="#connection-class">Connection</a></li>
+            <li class="nav-sub"><a href="#connection-cursor">cursor()</a></li>
+            <li><a href="#cursor-api">Cursor</a></li>
+            <li class="nav-sub"><a href="#cursor-execute">execute()</a></li>
+            <li class="nav-sub"><a href="#cursor-executemany">executemany()</a></li>
+            <li class="nav-sub"><a href="#cursor-fetchall">fetchall()</a></li>
+            <li class="nav-sub"><a href="#cursor-fetchone">fetchone()</a></li>
+            <li class="nav-sub"><a href="#cursor-close">close()</a></li>
+
+            <li class="nav-section" style="margin-top: 12px;">SQL Reference</li>
+            <li><a href="#sql-syntax">SQL Syntax</a></li>
+            <li class="nav-sub"><a href="#sql-create-table">create table</a></li>
+            <li class="nav-sub"><a href="#sql-insert">insert into</a></li>
+            <li class="nav-sub"><a href="#sql-select">select from</a></li>
+            <li class="nav-sub"><a href="#sql-update">update set</a></li>
+            <li class="nav-sub"><a href="#sql-delete">delete from</a></li>
+            <li class="nav-sub"><a href="#sql-drop">drop table</a></li>
+            <li class="nav-sub"><a href="#sql-params">Parameter Binding</a></li>
+            <li class="nav-sub"><a href="#sql-comments">Comments</a></li>
+
+            <li class="nav-section" style="margin-top: 12px;">Resources</li>
+            <li><a href="#examples">Examples</a></li>
+            <li><a href="#license">License</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Introduction -->
+        <section id="introduction" class="section-anchor">
+            <h1>PyHtList</h1>
+            <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 24px;">A lightweight, zero-dependency embedded database library for Python.</p>
+
+            <p>
+                PyHtList is a minimal yet powerful SQL-like database library that stores data as JSON files. 
+                It provides a familiar Python DB-API 2.0 style interface — using <code>connect()</code> and <code>Cursor</code> objects — 
+                while supporting a subset of standard SQL syntax for creating tables, inserting, querying, updating, and deleting data.
+            </p>
+
+            <div class="info-box">
+                <strong>Key Features</strong>
+                <ul style="margin-top: 8px; padding-left: 20px; color: var(--text-secondary);">
+                    <li>Zero external dependencies — pure Python standard library only</li>
+                    <li>JSON-based storage — human-readable, easy to backup and migrate</li>
+                    <li>Familiar DB-API 2.0 interface (<code>connect()</code>, <code>cursor()</code>, <code>execute()</code>, <code>fetchall()</code>)</li>
+                    <li>Parameter binding via <code>&amp;s</code> placeholders (safe against injection)</li>
+                    <li>Single-file database — each <code>.hil</code> file is a complete database</li>
+                    <li>Lightweight — entire library is a few hundred lines of code</li>
+                    <li>MIT licensed — free for personal and commercial use</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Installation -->
+        <section id="installation" class="section-anchor">
+            <h2>Installation</h2>
+            <p>PyHtList can be installed directly from the source repository. There are two recommended methods:</p>
+
+            <h3>Method 1: Install via pip from source</h3>
+            <p>Clone the repository and install it using pip:</p>
+            <pre><span class="hljs-comment"># Clone the repository</span>
+git clone https://gitee.com/shawn_python/ht.git
+
+<span class="hljs-comment"># Navigate into the directory</span>
+cd ht
+
+<span class="hljs-comment"># Install the package</span>
+pip install .</pre>
+
+            <h3>Method 2: Direct usage without installation</h3>
+            <p>You can also simply copy the <code>pyhtlist</code> folder into your project directory and import it directly — no installation required, since the library has no external dependencies.</p>
+            <pre><span class="hljs-comment"># Your project structure</span>
+your-project/
+├── pyhtlist/          <span class="hljs-comment"># Copy this folder</span>
+│   ├── __init__.py
+│   ├── __connect__.py
+│   ├── __cursor__.py
+│   ├── __make_token__.py
+│   └── __make_word__.py
+└── your_script.py</pre>
+
+            <h3>Verifying the installation</h3>
+            <p>To verify that PyHtList is installed correctly, run Python and try importing it:</p>
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+<span class="hljs-built_in">print</span>(pyhtlist.connect())</pre>
+            <p>If you see a Connection object printed without errors, the installation is successful.</p>
+        </section>
+
+        <!-- Quick Start -->
+        <section id="quickstart" class="section-anchor">
+            <h2>Quick Start</h2>
+            <p>Here is a minimal example to get you started with PyHtList in under a minute:</p>
+
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+
+<span class="hljs-comment"># Step 1: Create a connection to a database file</span>
+db = pyhtlist.connect(<span class="hljs-string">'mydb.hil'</span>, <span class="hljs-string">'utf-8'</span>)
+
+<span class="hljs-comment"># Step 2: Create a cursor</span>
+cur = db.cursor()
+
+<span class="hljs-comment"># Step 3: Create a table</span>
+cur.execute(<span class="hljs-string">'create table if not exists users'</span>)
+
+<span class="hljs-comment"># Step 4: Insert some data</span>
+cur.execute(<span class="hljs-string">"insert into users values (&s, &s, &s)"</span>, 
+            (<span class="hljs-string">"Alice"</span>, <span class="hljs-string">"alice@example.com"</span>, <span class="hljs-number">28</span>))
+cur.execute(<span class="hljs-string">"insert into users values (&s, &s, &s)"</span>, 
+            (<span class="hljs-string">"Bob"</span>, <span class="hljs-string">"bob@example.com"</span>, <span class="hljs-number">35</span>))
+
+<span class="hljs-comment"># Step 5: Query data</span>
+cur.execute(<span class="hljs-string">'select * from users'</span>)
+<span class="hljs-built_in">print</span>(cur.fetchall())
+
+<span class="hljs-comment"># Step 6: Close the cursor (saves data to file)</span>
+cur.close()</pre>
+
+            <p>Output:</p>
+            <pre>[[<span class="hljs-string">'Alice'</span>, <span class="hljs-string">'alice@example.com'</span>, <span class="hljs-number">28</span>], [<span class="hljs-string">'Bob'</span>, <span class="hljs-string">'bob@example.com'</span>, <span class="hljs-number">35</span>]]</pre>
+
+            <div class="info-box">
+                <strong>Note:</strong> Unlike traditional SQL databases, PyHtList stores each row as a JSON array (list) within the database file. Tables are stored as named arrays in a JSON structure. This makes the database file completely human-readable when opened in any text editor.
+            </div>
+        </section>
+
+        <!-- connect() API -->
+        <section id="connect-api" class="section-anchor">
+            <h2>connect() — Database Connection</h2>
+            <p>
+                The <code>connect()</code> function is the entry point for PyHtList. It creates a new database connection
+                and returns a <code>Connection</code> object. The function is actually an alias for the <code>Connection</code> class,
+                imported at the package level for convenience.
+            </p>
+
+            <div class="method-signature">
+                <span class="keyword">pyhtlist</span>.<span class="keyword">connect</span>(<span class="param">file</span>=<span class="string">'untitled.hil'</span>, <span class="param">encoding</span>=<span class="string">'utf-8'</span>) <span class="optional">→ Connection</span>
+            </div>
+
+            <h4>Parameters</h4>
+            <ul class="param-list">
+                <li>
+                    <span class="param-name">file</span>
+                    <span class="param-type">str</span>
+                    <span class="param-desc">Path to the database file. If the file does not exist, it will be created automatically when the cursor is closed. Defaults to <code>'untitled.hil'</code>. The <code>.hil</code> extension is a convention and not required.</span>
+                </li>
+                <li>
+                    <span class="param-name">encoding</span>
+                    <span class="param-type">str</span>
+                    <span class="param-desc">Character encoding used when reading and writing the database file. Defaults to <code>'utf-8'</code>. Use any encoding supported by Python's <code>open()</code> function, such as <code>'utf-8'</code>, <code>'gbk'</code>, or <code>'latin-1'</code>.</span>
+                </li>
+            </ul>
+
+            <h4>Return Value</h4>
+            <p>A <code>Connection</code> object representing the database connection. This object is the factory for creating <code>Cursor</code> instances.</p>
+
+            <h4>Example</h4>
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+
+<span class="hljs-comment"># Default connection (creates 'untitled.hil')</span>
+db1 = pyhtlist.connect()
+
+<span class="hljs-comment"># Custom database file</span>
+db2 = pyhtlist.connect(<span class="hljs-string">'myapp/data.hil'</span>)
+
+<span class="hljs-comment"># Custom encoding for non-ASCII content</span>
+db3 = pyhtlist.connect(<span class="hljs-string">'data.hil'</span>, <span class="hljs-string">'utf-8'</span>)</pre>
+        </section>
+
+        <!-- Connection Class -->
+        <section id="connection-class" class="section-anchor">
+            <h3>Connection Class</h3>
+            <p>
+                The <code>Connection</code> class is the core object returned by <code>pyhtlist.connect()</code>. 
+                It manages the database file path and encoding settings, and is responsible for creating cursor objects.
+            </p>
+
+            <div class="method-signature">
+                <span class="keyword">class</span> <span class="keyword">Connection</span>(<span class="param">file</span>=<span class="string">'untitled.hil'</span>, <span class="param">encoding</span>=<span class="string">'utf-8'</span>)
+            </div>
+
+            <p>
+                Internally, the <code>Connection</code> object is extremely lightweight — it stores only the file path and encoding,
+                and does not hold any open file handles. The actual reading and writing of the database happens through the <code>Cursor</code> object.
+            </p>
+
+            <h4>Public Attributes</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>_nm</code></td>
+                        <td>str</td>
+                        <td>Stores the database file path provided at construction time.</td>
+                    </tr>
+                    <tr>
+                        <td><code>_ed</code></td>
+                        <td>str</td>
+                        <td>Stores the encoding setting provided at construction time.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>Note:</strong> The <code>Connection</code> class has exactly one public method: <code>cursor()</code>. 
+                There is no <code>close()</code> method on the Connection — closing the cursor is sufficient to persist all changes to disk.
+            </div>
+        </section>
+
+        <!-- Connection.cursor() -->
+        <section id="connection-cursor" class="section-anchor">
+            <h3>Connection.cursor()</h3>
+            <p>
+                Creates and returns a new <code>Cursor</code> object associated with this database connection.
+                The cursor is the primary interface for executing SQL statements and retrieving results.
+            </p>
+
+            <div class="method-signature">
+                <span class="keyword">connection</span>.<span class="keyword">cursor</span>(<span class="param">factory</span>=Cursor) <span class="optional">→ Cursor</span>
+            </div>
+
+            <h4>Parameters</h4>
+            <ul class="param-list">
+                <li>
+                    <span class="param-name">factory</span>
+                    <span class="param-type">class</span>
+                    <span class="param-desc">An optional factory class used to create the cursor. Defaults to the <code>Cursor</code> class. This parameter is rarely needed in typical usage — it exists to allow advanced users to subclass or wrap the cursor with custom behavior.</span>
+                </li>
+            </ul>
+
+            <h4>Return Value</h4>
+            <p>A <code>Cursor</code> object that provides the full SQL execution interface for the database.</p>
+
+            <h4>Example</h4>
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'example.hil'</span>)
+
+<span class="hljs-comment"># Create a cursor (default factory)</span>
+cursor = db.cursor()
+
+<span class="hljs-comment"># Use the cursor...</span>
+cursor.execute(<span class="hljs-string">'create table if not exists items'</span>)
+cursor.close()</pre>
+
+            <div class="warning-box">
+                <strong>Important:</strong> Always call <code>close()</code> on the cursor when you are done. PyHtList only persists data to the database file when <code>close()</code> is called. If you exit your program without closing the cursor, <strong>all unsaved changes will be lost</strong>.
+            </div>
+        </section>
+
+        <!-- Cursor API -->
+        <section id="cursor-api" class="section-anchor">
+            <h2>Cursor — The SQL Execution Engine</h2>
+            <p>
+                The <code>Cursor</code> object is the heart of PyHtList. It handles all SQL parsing, execution,
+                result storage, and data persistence. When a cursor is created, it reads the entire database file
+                into memory as a JSON structure. All operations are performed in-memory, and the results are written
+                back to disk only when <code>close()</code> is called.
+            </p>
+
+            <div class="method-signature">
+                <span class="keyword">class</span> <span class="keyword">Cursor</span>(<span class="param">file</span>: <span class="keyword">str</span>, <span class="param">encode</span>: <span class="keyword">str</span>)
+            </div>
+
+            <h4>Internal Data Structure</h4>
+            <p>
+                The cursor stores the database as a Python dictionary with two main keys:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>"htlist"</code></td>
+                        <td>list</td>
+                    </tr>
+                    <tr>
+                        <td><code>"db"</code></td>
+                        <td>list</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>When a database file is first created, it looks like this:</p>
+            <pre>{
+  <span class="hljs-string">"htlist"</span>: [],
+  <span class="hljs-string">"db"</span>: []
+}</pre>
+
+            <p>After creating a table called <code>"table"</code> and inserting some rows:</p>
+            <pre>{
+  <span class="hljs-string">"db"</span>: [],
+  <span class="hljs-string">"htlist"</span>: [],
+  <span class="hljs-string">"table"</span>: [
+　　[
+　　  <span class="hljs-number">1</span>,
+　　  <span class="hljs-number">2</span>,
+　　  <span class="hljs-number">3</span>
+　　],
+　　[
+　　  <span class="hljs-string">"value 1"</span>,
+　　  <span class="hljs-string">"value 2"</span>,
+　　  <span class="hljs-string">"value 3"</span>
+　　]
+  ]
+}</pre>
+
+            <hr>
+
+            <!-- execute() -->
+            <section id="cursor-execute" class="section-anchor">
+                <h3>Cursor.execute()</h3>
+                <p>The primary method for executing SQL statements. It parses the SQL command, performs the requested operation on the in-memory data, and stores query results for retrieval via <code>fetchall()</code> or <code>fetchone()</code>.</p>
+
+                <div class="method-signature">
+                    <span class="keyword">cursor</span>.<span class="keyword">execute</span>(<span class="param">command</span>=<span class="string">''</span>, <span class="param">data</span>=[]) <span class="optional">→ None</span>
+                </div>
+
+                <h4>Parameters</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">command</span>
+                        <span class="param-type">str</span>
+                        <span class="param-desc">A SQL command string. All SQL keywords must be written in <strong>lowercase</strong> (e.g., <code>insert</code>, <code>select</code>, <code>create</code>). The command can include <code>&amp;s</code> placeholders for parameter binding.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">data</span>
+                        <span class="param-type">tuple or list</span>
+                        <span class="param-desc">Values to bind to <code>&amp;s</code> placeholders in the command string. Each <code>&amp;s</code> is replaced in order by the corresponding value. Supports strings, numbers, and other JSON-serializable types.</span>
+                    </li>
+                </ul>
+
+                <h4>Supported SQL Commands</h4>
+                <p>The <code>execute()</code> method supports the following SQL statements (all keywords must be lowercase):</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>create table if not exists</code></td>
+                            <td>Create a table if it does not already exist</td>
+                            <td><code>create table if not exists users</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>create table</code></td>
+                            <td>Create a table (raises error if exists)</td>
+                            <td><code>create table users</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>insert into ... values</code></td>
+                            <td>Insert a row into a table</td>
+                            <td><code>insert into users values (&amp;s, &amp;s)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>select * from</code></td>
+                            <td>Select all rows from a table</td>
+                            <td><code>select * from users</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>select N from</code></td>
+                            <td>Select the Nth row (1-based index)</td>
+                            <td><code>select 2 from users</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>update ... set</code></td>
+                            <td>Replace a specific row by index</td>
+                            <td><code>update users set 1 (&amp;s, &amp;s)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>delete from</code></td>
+                            <td>Delete all rows from a table</td>
+                            <td><code>delete from users</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>delete from ... index</code></td>
+                            <td>Delete a specific row by index</td>
+                            <td><code>delete from users index 2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>drop table if exists</code></td>
+                            <td>Drop a table if it exists</td>
+                            <td><code>drop table if exists users</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Return Value</h4>
+                <p>This method returns <code>None</code>. Query results are stored internally and must be retrieved using <code>fetchall()</code> or <code>fetchone()</code>.</p>
+
+                <h4>Error Handling</h4>
+                <p>If the SQL syntax is invalid or an operation fails (e.g., creating a table that already exists without <code>if not exists</code>), a <code>SyntaxError</code> is raised.</p>
+
+                <h4>Examples</h4>
+                <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'test.hil'</span>)
+cur = db.cursor()
+
+<span class="hljs-comment"># Create a table</span>
+cur.execute(<span class="hljs-string">'create table if not exists products'</span>)
+
+<span class="hljs-comment"># Insert with parameter binding</span>
+cur.execute(<span class="hljs-string">"insert into products values (&s, &s, &s)"</span>,
+            (<span class="hljs-string">"Widget"</span>, <span class="hljs-number">9.99</span>, <span class="hljs-number">100</span>))
+
+<span class="hljs-comment"># Insert without parameters</span>
+cur.execute(<span class="hljs-string">"insert into products values (\"Gadget\", 24.99, 50)"</span>)
+
+<span class="hljs-comment"># Query all rows</span>
+cur.execute(<span class="hljs-string">'select * from products'</span>)
+<span class="hljs-built_in">print</span>(cur.fetchall())
+
+cur.close()</pre>
+            </section>
+
+            <hr>
+
+            <!-- executemany() -->
+            <section id="cursor-executemany" class="section-anchor">
+                <h3>Cursor.executemany()</h3>
+                <p>Executes the same SQL command multiple times with different parameter sets. This is ideal for batch inserts or bulk operations.</p>
+
+                <div class="method-signature">
+                    <span class="keyword">cursor</span>.<span class="keyword">executemany</span>(<span class="param">commands</span>=<span class="string">''</span>, <span class="param">datas</span>=[]) <span class="optional">→ None</span>
+                </div>
+
+                <h4>Parameters</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">commands</span>
+                        <span class="param-type">str</span>
+                        <span class="param-desc">A SQL command string with <code>&amp;s</code> placeholders, same format as <code>execute()</code>. This command is reused for every parameter set.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">datas</span>
+                        <span class="param-type">list of tuples</span>
+                        <span class="param-desc">A list of parameter tuples. Each tuple in the list is passed to <code>execute()</code> as the <code>data</code> argument. The command is executed once per tuple.</span>
+                    </li>
+                </ul>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'batch.hil'</span>)
+cur = db.cursor()
+cur.execute(<span class="hljs-string">'create table if not exists employees'</span>)
+
+<span class="hljs-comment"># Insert multiple rows in one call</span>
+cur.executemany(
+    <span class="hljs-string">"insert into employees values (&s, &s, &s)"</span>,
+    [
+        (<span class="hljs-string">"Alice"</span>, <span class="hljs-string">"Engineering"</span>, <span class="hljs-number">75000</span>),
+        (<span class="hljs-string">"Bob"</span>, <span class="hljs-string">"Marketing"</span>, <span class="hljs-number">65000</span>),
+        (<span class="hljs-string">"Charlie"</span>, <span class="hljs-string">"Sales"</span>, <span class="hljs-number">70000</span>),
+        (<span class="hljs-string">"Diana"</span>, <span class="hljs-string">"Engineering"</span>, <span class="hljs-number">80000</span>),
+    ]
+)
+
+cur.execute(<span class="hljs-string">'select * from employees'</span>)
+<span class="hljs-built_in">print</span>(cur.fetchall())
+cur.close()</pre>
+
+                <div class="info-box">
+                    <strong>Performance Tip:</strong> For inserting large numbers of rows, <code>executemany()</code> is more efficient than calling <code>execute()</code> in a loop because it reduces Python function call overhead. However, since PyHtList operates entirely in memory, the performance difference is most noticeable when inserting thousands of rows.
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- fetchall() -->
+            <section id="cursor-fetchall" class="section-anchor">
+                <h3>Cursor.fetchall()</h3>
+                <p>Retrieves all remaining rows from the last executed <code>select</code> query. After calling this method, the internal result buffer is cleared, so subsequent calls will return <code>None</code> unless a new <code>select</code> query is executed.</p>
+
+                <div class="method-signature">
+                    <span class="keyword">cursor</span>.<span class="keyword">fetchall</span>() <span class="optional">→ list or None</span>
+                </div>
+
+                <h4>Return Value</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">After <code>select * from tablename</code></span>
+                        <span class="param-type">list of lists</span>
+                        <span class="param-desc">Returns all rows in the table. Each row is a list of values. Example: <code>[['Alice', 28], ['Bob', 35]]</code>.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">After <code>select N from tablename</code></span>
+                        <span class="param-type">list of lists</span>
+                        <span class="param-desc">Returns a single-element list containing the Nth row. Example: <code>[['Bob', 35]]</code>.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">After non-query commands</span>
+                        <span class="param-type">None</span>
+                        <span class="param-desc">If the last executed command was not a <code>select</code> (e.g., <code>insert</code>, <code>update</code>, <code>delete</code>), the internal buffer is not set, so <code>fetchall()</code> returns <code>None</code>.</span>
+                    </li>
+                </ul>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'example.hil'</span>)
+cur = db.cursor()
+cur.execute(<span class="hljs-string">'create table if not exists scores'</span>)
+cur.execute(<span class="hljs-string">"insert into scores values (&s, &s)"</span>, (<span class="hljs-string">"Alice"</span>, <span class="hljs-number">95</span>))
+cur.execute(<span class="hljs-string">"insert into scores values (&s, &s)"</span>, (<span class="hljs-string">"Bob"</span>, <span class="hljs-number">87</span>))
+
+<span class="hljs-comment"># Fetch all rows</span>
+cur.execute(<span class="hljs-string">'select * from scores'</span>)
+all_rows = cur.fetchall()
+<span class="hljs-built_in">print</span>(all_rows)  <span class="hljs-comment"># [['Alice', 95], ['Bob', 87]]</span>
+
+<span class="hljs-comment"># After fetching, buffer is cleared</span>
+<span class="hljs-built_in">print</span>(cur.fetchall())  <span class="hljs-comment"># None</span>
+
+cur.close()</pre>
+
+                <div class="warning-box">
+                    <strong>Important:</strong> <code>fetchall()</code> clears the internal result buffer after returning. If you need to access the results multiple times, store them in a variable as shown in the example above.
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- fetchone() -->
+            <section id="cursor-fetchone" class="section-anchor">
+                <h3>Cursor.fetchone()</h3>
+                <p>Retrieves a single row at a specific index from the last executed <code>select</code> query. This is useful when you want to access a specific row without retrieving the entire result set.</p>
+
+                <div class="method-signature">
+                    <span class="keyword">cursor</span>.<span class="keyword">fetchone</span>(<span class="param">index</span>=<span class="number">1</span>) <span class="optional">→ list or None</span>
+                </div>
+
+                <h4>Parameters</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">index</span>
+                        <span class="param-type">int</span>
+                        <span class="param-desc">The 1-based index of the row to retrieve. Defaults to <code>1</code> (the first row). This refers to the position within the result set, not the database table.</span>
+                    </li>
+                </ul>
+
+                <h4>Return Value</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">On success</span>
+                        <span class="param-type">list</span>
+                        <span class="param-desc">Returns the row at the specified index as a list of values.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">On failure</span>
+                        <span class="param-type">None</span>
+                        <span class="param-desc">Returns <code>None</code> if the index is out of range or if no <code>select</code> query has been executed.</span>
+                    </li>
+                </ul>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'example.hil'</span>)
+cur = db.cursor()
+cur.execute(<span class="hljs-string">'create table if not exists users'</span>)
+cur.executemany(
+    <span class="hljs-string">"insert into users values (&s, &s)"</span>,
+    [(<span class="hljs-string">"Alice"</span>, <span class="hljs-number">28</span>), (<span class="hljs-string">"Bob"</span>, <span class="hljs-number">35</span>), (<span class="hljs-string">"Charlie"</span>, <span class="hljs-number">42</span>)]
+)
+
+cur.execute(<span class="hljs-string">'select * from users'</span>)
+first = cur.fetchone()       <span class="hljs-comment"># Gets row at index 1</span>
+second = cur.fetchone(2)     <span class="hljs-comment"># Gets row at index 2</span>
+
+<span class="hljs-built_in">print</span>(first)   <span class="hljs-comment"># ['Alice', 28]</span>
+<span class="hljs-built_in">print</span>(second)  <span class="hljs-comment"># ['Bob', 35]</span>
+
+<span class="hljs-comment"># Out of range returns None</span>
+out = cur.fetchone(<span class="hljs-number">999</span>)
+<span class="hljs-built_in">print</span>(out)    <span class="hljs-comment"># None</span>
+
+cur.close()</pre>
+
+                <div class="info-box">
+                    <strong>Note:</strong> Like <code>fetchall()</code>, <code>fetchone()</code> clears the internal result buffer after returning. You cannot call <code>fetchone()</code> repeatedly to iterate through rows — use <code>fetchall()</code> and index into the returned list instead.
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- close() -->
+            <section id="cursor-close" class="section-anchor">
+                <h3>Cursor.close()</h3>
+                <p>Closes the cursor and persists all in-memory changes to the database file. <strong>This is a critical method — without calling it, all data changes will be lost.</strong></p>
+
+                <div class="method-signature">
+                    <span class="keyword">cursor</span>.<span class="keyword">close</span>() <span class="optional">→ None</span>
+                </div>
+
+                <h4>What happens during close()</h4>
+                <p>The <code>close()</code> method performs the following steps:</p>
+                <ol style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li>Opens the database file in write mode using the configured encoding</li>
+                    <li>Serializes the entire in-memory database (the internal JSON dictionary) to the file</li>
+                    <li>Uses <code>json.dump()</code> with <code>ensure_ascii=False</code> (preserves non-ASCII characters) and <code>indent=2</code> (human-readable formatting)</li>
+                    <li>Closes the file handle</li>
+                </ol>
+                <p>After <code>close()</code>, the cursor should no longer be used for executing commands.</p>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'data.hil'</span>)
+cur = db.cursor()
+
+<span class="hljs-comment"># Perform operations</span>
+cur.execute(<span class="hljs-string">'create table if not exists notes'</span>)
+cur.execute(<span class="hljs-string">"insert into notes values (&s,)"</span>, (<span class="hljs-string">"Hello, World!"</span>,))
+
+<span class="hljs-comment"># CRITICAL: Persist data to disk</span>
+cur.close()
+
+<span class="hljs-comment"># The database file now contains the data permanently</span></pre>
+
+                <div class="warning-box">
+                    <strong>Critical:</strong> If your program exits unexpectedly (e.g., due to an unhandled exception) before <code>close()</code> is called, <strong>all changes made since the cursor was created will be lost</strong>. Consider using <code>try/finally</code> blocks or context managers to ensure <code>close()</code> is always called.
+                </div>
+
+                <h4>Safe pattern using try/finally</h4>
+                <pre><span class="hljs-keyword">import</span> pyhtlist
+
+db = pyhtlist.connect(<span class="hljs-string">'safe.hil'</span>)
+cur = db.cursor()
+<span class="hljs-keyword">try</span>:
+    cur.execute(<span class="hljs-string">'create table if not exists safe_data'</span>)
+    cur.execute(<span class="hljs-string">"insert into safe_data values (&s,)"</span>, (<span class="hljs-string">"This is safe"</span>,))
+    <span class="hljs-comment"># ... more operations ...</span>
+<span class="hljs-keyword">finally</span>:
+    cur.close()  <span class="hljs-comment"># Always executed, even if an error occurs above</span></pre>
+            </section>
+        </section>
+
+        <!-- SQL Reference -->
+        <section id="sql-syntax" class="section-anchor">
+            <h2>SQL Syntax Reference</h2>
+            <p>
+                PyHtList implements a lightweight subset of standard SQL. All SQL keywords must be written in <strong>lowercase</strong>. 
+                The following sections describe each supported statement in detail.
+            </p>
+
+            <div class="warning-box">
+                <strong>Case Sensitivity:</strong> All SQL keywords (<code>create</code>, <code>insert</code>, <code>select</code>, <code>update</code>, <code>delete</code>, <code>drop</code>, <code>from</code>, <code>into</code>, <code>values</code>, <code>set</code>, <code>where</code>, <code>if</code>, <code>not</code>, <code>exists</code>, <code>index</code>) must be written in <strong>lowercase</strong>. The SQL parser is case-sensitive and will reject uppercase keywords.
+            </div>
+
+            <!-- create table -->
+            <section id="sql-create-table" class="section-anchor">
+                <h3>create table</h3>
+                <p>Creates a new table in the database. A table in PyHtList is simply a named list of rows (a JSON array).</p>
+
+                <h4>Syntax 1: Basic creation</h4>
+                <pre><span class="hljs-keyword">create</span> <span class="hljs-keyword">table</span> tablename</pre>
+                <p>Creates a table with the given name. If the table already exists, a <code>SyntaxError</code> is raised.</p>
+
+                <h4>Syntax 2: Conditional creation</h4>
+                <pre><span class="hljs-keyword">create</span> <span class="hljs-keyword">table</span> <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">exists</span> tablename</pre>
+                <p>Creates a table only if it does not already exist. No error is raised if the table already exists — the command simply does nothing.</p>
+
+                <h4>Parameters</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">tablename</span>
+                        <span class="param-type">str</span>
+                        <span class="param-desc">The name of the table to create. Must be a single word (no spaces). Table names are case-sensitive.</span>
+                    </li>
+                </ul>
+
+                <h4>Examples</h4>
+                <pre><span class="hljs-comment"># Create a table (will fail if it exists)</span>
+cur.execute(<span class="hljs-string">'create table users'</span>)
+
+<span class="hljs-comment"># Create a table safely</span>
+cur.execute(<span class="hljs-string">'create table if not exists products'</span>)</pre>
+            </section>
+
+            <!-- insert into -->
+            <section id="sql-insert" class="section-anchor">
+                <h3>insert into ... values</h3>
+                <p>Inserts a new row (record) into a table. The row is appended to the end of the table's list of rows.</p>
+
+                <h4>Syntax</h4>
+                <pre><span class="hljs-keyword">insert</span> <span class="hljs-keyword">into</span> tablename <span class="hljs-keyword">values</span> (value1, value2, ...)</pre>
+
+                <h4>Parameters</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">tablename</span>
+                        <span class="param-type">str</span>
+                        <span class="param-desc">The name of the target table. The table must already exist.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">value1, value2, ...</span>
+                        <span class="param-type">any</span>
+                        <span class="param-desc">Comma-separated values representing the row to insert. Strings must be enclosed in double quotes (<code>"..."</code>). Numbers (integers and floats) are written as-is. Lists can also be used.</span>
+                    </li>
+                </ul>
+
+                <h4>Examples</h4>
+                <pre><span class="hljs-comment"># Insert with literal values</span>
+cur.execute(<span class="hljs-string">'insert into users values ("Alice", 28, "alice@example.com")'</span>)
+
+<span class="hljs-comment"># Insert with parameter binding (recommended)</span>
+cur.execute(<span class="hljs-string">'insert into users values (&s, &s, &s)'</span>, 
+            (<span class="hljs-string">"Bob"</span>, <span class="hljs-number">35</span>, <span class="hljs-string">"bob@example.com"</span>))</pre>
+
+                <div class="info-box">
+                    <strong>Note about string quoting:</strong> When using literal string values in SQL (without <code>&amp;s</code> binding), strings must be enclosed in <strong>double quotes</strong> (<code>"..."</code>). Single quotes are not recognized by the parser for literal values.
+                </div>
+            </section>
+
+            <!-- select from -->
+            <section id="sql-select" class="section-anchor">
+                <h3>select ... from</h3>
+                <p>Retrieves data from a table. PyHtList supports two forms of <code>select</code> — selecting all rows, or selecting a specific row by its 1-based index.</p>
+
+                <h4>Syntax 1: Select all rows</h4>
+                <pre><span class="hljs-keyword">select</span> * <span class="hljs-keyword">from</span> tablename</pre>
+                <p>Returns every row in the table as a list of lists. This is the most commonly used form.</p>
+
+                <h4>Syntax 2: Select a specific row</h4>
+                <pre><span class="hljs-keyword">select</span> N <span class="hljs-keyword">from</span> tablename</pre>
+                <p>Returns only the Nth row (1-based index) as a single-element list. For example, <code>select 1 from users</code> returns the first row.</p>
+
+                <h4>Examples</h4>
+                <pre><span class="hljs-comment"># Get all rows</span>
+cur.execute(<span class="hljs-string">'select * from users'</span>)
+<span class="hljs-built_in">print</span>(cur.fetchall())
+
+<span class="hljs-comment"># Get the second row</span>
+cur.execute(<span class="hljs-string">'select 2 from users'</span>)
+<span class="hljs-built_in">print</span>(cur.fetchall())</pre>
+
+                <div class="warning-box">
+                    <strong>Note:</strong> The row index in <code>select N</code> uses 1-based indexing, meaning <code>select 1</code> returns the first row. This is consistent with <code>fetchone()</code> and the <code>update</code> / <code>delete index</code> commands.
+                </div>
+            </section>
+
+            <!-- update set -->
+            <section id="sql-update" class="section-anchor">
+                <h3>update ... set</h3>
+                <p>Replaces an entire row at a specific index with new values. Note that PyHtList does not support column-level updates — you must replace the entire row.</p>
+
+                <h4>Syntax</h4>
+                <pre><span class="hljs-keyword">update</span> tablename <span class="hljs-keyword">set</span> N (value1, value2, ...)</pre>
+
+                <h4>Parameters</h4>
+                <ul class="param-list">
+                    <li>
+                        <span class="param-name">tablename</span>
+                        <span class="param-type">str</span>
+                        <span class="param-desc">The name of the target table.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">N</span>
+                        <span class="param-type">int</span>
+                        <span class="param-desc">The 1-based index of the row to replace.</span>
+                    </li>
+                    <li>
+                        <span class="param-name">value1, value2, ...</span>
+                        <span class="param-type">any</span>
+                        <span class="param-desc">The new values for the row, specified as a comma-separated list in parentheses.</span>
+                    </li>
+                </ul>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-comment"># Replace the second row entirely</span>
+cur.execute(<span class="hljs-string">"update users set 2 (\"Charlie\", 40, \"charlie@example.com\")"</span>)
+
+<span class="hljs-comment"># Using parameter binding</span>
+cur.execute(<span class="hljs-string">"update users set 1 (&s, &s, &s)"</span>,
+            (<span class="hljs-string">"Alice Smith"</span>, <span class="hljs-number">29</span>, <span class="hljs-string">"alice@newdomain.com"</span>))</pre>
+            </section>
+
+            <!-- delete from -->
+            <section id="sql-delete" class="section-anchor">
+                <h3>delete from</h3>
+                <p>Removes data from a table. PyHtList supports two forms — deleting all rows, or deleting a specific row by index.</p>
+
+                <h4>Syntax 1: Delete all rows</h4>
+                <pre><span class="hljs-keyword">delete</span> <span class="hljs-keyword">from</span> tablename</pre>
+                <p>Empties the table by resetting it to an empty list. The table itself is not removed — only its data is cleared.</p>
+
+                <h4>Syntax 2: Delete a specific row</h4>
+                <pre><span class="hljs-keyword">delete</span> <span class="hljs-keyword">from</span> tablename <span class="hljs-keyword">index</span> N</pre>
+                <p>Removes only the Nth row (1-based index) from the table. The remaining rows shift up to fill the gap.</p>
+
+                <h4>Examples</h4>
+                <pre><span class="hljs-comment"># Delete all rows from a table</span>
+cur.execute(<span class="hljs-string">'delete from users'</span>)
+
+<span class="hljs-comment"># Delete the third row</span>
+cur.execute(<span class="hljs-string">'delete from users index 3'</span>)</pre>
+            </section>
+
+            <!-- drop table -->
+            <section id="sql-drop" class="section-anchor">
+                <h3>drop table</h3>
+                <p>Completely removes a table (and all its data) from the database.</p>
+
+                <h4>Syntax</h4>
+                <pre><span class="hljs-keyword">drop</span> <span class="hljs-keyword">table</span> <span class="hljs-keyword">if</span> <span class="hljs-keyword">exists</span> tablename</pre>
+                <p>Drops the table if it exists. If the table does not exist, the command silently does nothing.</p>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-comment"># Remove a table entirely</span>
+cur.execute(<span class="hljs-string">'drop table if exists temporary_data'</span>)</pre>
+
+                <div class="info-box">
+                    <strong>Note:</strong> PyHtList does not currently support a plain <code>drop table tablename</code> (without <code>if exists</code>). The <code>if exists</code> clause is required for the <code>drop table</code> statement.
+                </div>
+            </section>
+
+            <!-- Parameter Binding -->
+            <section id="sql-params" class="section-anchor">
+                <h3>Parameter Binding with &s</h3>
+                <p>
+                    PyHtList uses <code>&amp;s</code> as a placeholder for parameter binding — similar to <code>%s</code> in psycopg2 or <code>?</code> in sqlite3.
+                    This is the recommended way to pass data to SQL commands, as it handles type conversion and quoting automatically.
+                </p>
+
+                <h4>How it works</h4>
+                <p>
+                    When you call <code>execute()</code> with a <code>data</code> parameter, each <code>&amp;s</code> placeholder in the command string
+                    is replaced in order by the corresponding value from the data tuple. The replacement is performed by the internal
+                    <code>data__()</code> function which handles proper quoting:
+                </p>
+                <ul style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li><strong>Strings</strong> are automatically wrapped in double quotes (<code>"..."</code>) with proper escaping of special characters (backslash, newline, tab, double quote, etc.)</li>
+                    <li><strong>Numbers</strong> (integers and floats) are converted to their string representation without quotes</li>
+                    <li><strong>Other types</strong> are converted via <code>str()</code></li>
+                </ul>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-comment"># String binding (automatically quoted)</span>
+cur.execute(<span class="hljs-string">"insert into users values (&s, &s)"</span>, 
+            (<span class="hljs-string">"Hello, World!"</span>, <span class="hljs-number">42</span>))
+<span class="hljs-comment"># Becomes: insert into users values ("Hello, World!", 42)</span>
+
+<span class="hljs-comment"># Strings with special characters are safely escaped</span>
+cur.execute(<span class="hljs-string">"insert into notes values (&s)"</span>,
+            (<span class="hljs-string">'Line 1\nLine 2\tTabbed'</span>,))
+<span class="hljs-comment"># Becomes: insert into notes values ("Line 1\nLine 2\tTabbed")</span>
+
+<span class="hljs-comment"># Multiple placeholders</span>
+cur.execute(<span class="hljs-string">"insert into inventory values (&s, &s, &s)"</span>,
+            (<span class="hljs-string">"Widget"</span>, <span class="hljs-number">99</span>, <span class="hljs-number">19.99</span>))</pre>
+
+                <div class="info-box">
+                    <strong>Security Note:</strong> Using <code>&amp;s</code> parameter binding helps prevent accidental SQL syntax errors when dealing with strings that contain special characters. While PyHtList's SQL subset is simple enough that SQL injection is not a traditional concern, parameter binding is still the cleanest and most reliable way to pass data.
+                </div>
+            </section>
+
+            <!-- Comments -->
+            <section id="sql-comments" class="section-anchor">
+                <h3>SQL Comments</h3>
+                <p>PyHtList supports single-line comments in SQL commands using the <code>--</code> prefix.</p>
+
+                <h4>Syntax</h4>
+                <pre><span class="hljs-keyword">insert</span> <span class="hljs-keyword">into</span> users <span class="hljs-keyword">values</span> (<span class="hljs-string">"Alice"</span>, <span class="hljs-number">28</span>) -- <span class="hljs-keyword">this</span> <span class="hljs-keyword">is</span> a comment</pre>
+
+                <p>Everything after <code>--</code> on the same line is ignored by the SQL parser. This is useful for annotating complex commands or temporarily disabling parts of a statement.</p>
+
+                <h4>Example</h4>
+                <pre><span class="hljs-comment"># Comment inside execute</span>
+cur.execute(<span class="hljs-string">'create table if not exists users -- creates the users table'</span>)
+cur.execute(<span class="hljs-string">"insert into users values (&s, &s) -- inserting a new user"</span>,
+            (<span class="hljs-string">"Alice"</span>, <span class="hljs-number">28</span>))</pre>
+            </section>
+        </section>
+
+        <!-- Complete Examples -->
+        <section id="examples" class="section-anchor">
+            <h2>Complete Examples</h2>
+
+            <h3>Example 1: Task Manager</h3>
+            <p>A simple task management application using PyHtList.</p>
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">create_task_manager</span>():
+    db = pyhtlist.connect(<span class="hljs-string">'tasks.hil'</span>)
+    cur = db.cursor()
+    
+    <span class="hljs-comment"># Create tasks table</span>
+    cur.execute(<span class="hljs-string">'create table if not exists tasks'</span>)
+    
+    <span class="hljs-comment"># Add some tasks</span>
+    cur.executemany(
+        <span class="hljs-string">"insert into tasks values (&s, &s, &s)"</span>,
+        [
+            (<span class="hljs-string">"Buy groceries"</span>, <span class="hljs-string">"pending"</span>, <span class="hljs-string">"high"</span>),
+            (<span class="hljs-string">"Write report"</span>, <span class="hljs-string">"in-progress"</span>, <span class="hljs-string">"medium"</span>),
+            (<span class="hljs-string">"Clean desk"</span>, <span class="hljs-string">"pending"</span>, <span class="hljs-string">"low"</span>),
+            (<span class="hljs-string">"Pay bills"</span>, <span class="hljs-string">"done"</span>, <span class="hljs-string">"high"</span>),
+        ]
+    )
+    
+    <span class="hljs-comment"># View all tasks</span>
+    cur.execute(<span class="hljs-string">'select * from tasks'</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"All tasks:"</span>)
+    <span class="hljs-keyword">for</span> i, task <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(cur.fetchall(), <span class="hljs-number">1</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f"  {i}. {task[0]} [{task[1]}] (priority: {task[2]})"</span>)
+    
+    <span class="hljs-comment"># Mark first task as done</span>
+    cur.execute(<span class="hljs-string">"update tasks set 1 (&s, &s, &s)"</span>,
+                (<span class="hljs-string">"Buy groceries"</span>, <span class="hljs-string">"done"</span>, <span class="hljs-string">"high"</span>))
+    
+    <span class="hljs-comment"># Save and close</span>
+    cur.close()
+    db.close()
+
+create_task_manager()</pre>
+
+            <h3>Example 2: Simple Inventory System</h3>
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+
+<span class="hljs-keyword">class</span> <span class="hljs-title function_">Inventory</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, db_file=<span class="hljs-string">'inventory.hil'</span></span>):
+        self.db = pyhtlist.connect(db_file)
+        self.cur = self.db.cursor()
+        self.cur.execute(<span class="hljs-string">'create table if not exists items'</span>)
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add_item</span>(<span class="hljs-params">self, name, qty, price</span>):
+        self.cur.execute(
+            <span class="hljs-string">"insert into items values (&s, &s, &s)"</span>,
+            (name, qty, price)
+        )
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">list_all</span>(<span class="hljs-params">self</span>):
+        self.cur.execute(<span class="hljs-string">'select * from items'</span>)
+        <span class="hljs-keyword">return</span> self.cur.fetchall()
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove_item</span>(<span class="hljs-params">self, index</span>):
+        self.cur.execute(<span class="hljs-string">f'delete from items index {index}'</span>)
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">update_item</span>(<span class="hljs-params">self, index, name, qty, price</span>):
+        self.cur.execute(
+            <span class="hljs-string">f"update items set {index} (&s, &s, &s)"</span>,
+            (name, qty, price)
+        )
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">close</span>(<span class="hljs-params">self</span>):
+        self.cur.close()
+
+<span class="hljs-comment"># Usage</span>
+inv = Inventory()
+inv.add_item(<span class="hljs-string">"Laptop"</span>, <span class="hljs-number">10</span>, <span class="hljs-number">999.99</span>)
+inv.add_item(<span class="hljs-string">"Mouse"</span>, <span class="hljs-number">50</span>, <span class="hljs-number">19.99</span>)
+inv.add_item(<span class="hljs-string">"Keyboard"</span>, <span class="hljs-number">30</span>, <span class="hljs-number">49.99</span>)
+<span class="hljs-built_in">print</span>(inv.list_all())
+inv.close()</pre>
+
+            <h3>Example 3: Safe Pattern with Context Manager</h3>
+            <p>Since PyHtList does not natively support Python's <code>with</code> statement (context manager protocol), you can create your own:</p>
+            <pre><span class="hljs-keyword">import</span> pyhtlist
+
+<span class="hljs-keyword">class</span> <span class="hljs-title function_">Database</span>:
+    <span class="hljs-string">"""Context manager for safe PyHtList usage."""</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, file=<span class="hljs-string">'data.hil'</span>, encoding=<span class="hljs-string">'utf-8'</span></span>):
+        self.file = file
+        self.encoding = encoding
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__enter__</span>(<span class="hljs-params">self</span>):
+        self.conn = pyhtlist.connect(self.file, self.encoding)
+        self.cur = self.conn.cursor()
+        <span class="hljs-keyword">return</span> self.cur
+    
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__exit__</span>(<span class="hljs-params">self, exc_type, exc_val, exc_tb</span>):
+        self.cur.close()
+
+<span class="hljs-comment"># Usage — cursor is automatically closed even if an error occurs</span>
+<span class="hljs-keyword">with</span> Database(<span class="hljs-string">'safe_data.hil'</span>) <span class="hljs-keyword">as</span> cur:
+    cur.execute(<span class="hljs-string">'create table if not exists my_data'</span>)
+    cur.execute(<span class="hljs-string">"insert into my_data values (&s)"</span>, (<span class="hljs-string">"Hello!"</span>,))
+    <span class="hljs-comment"># If an exception happens here, close() is still called</span>
+    <span class="hljs-comment"># So data is safely persisted</span></pre>
+        </section>
+
+        <!-- License -->
+        <section id="license" class="section-anchor">
+            <h2>License</h2>
+            <p>PyHtList is released under the <strong>MIT License</strong> — a permissive open-source license that allows you to use, modify, distribute, and sublicense the software with minimal restrictions.</p>
+
+            <div class="license-box">
+                <p><strong>MIT License</strong></p>
+                <p>Copyright (c) 2026 Shawn</p>
+                <p style="margin-top: 12px;">
+                    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+                </p>
+                <p>
+                    The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+                </p>
+                <p style="margin-top: 12px;">
+                    <strong>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</strong>
+                </p>
+            </div>
+
+            <p>
+                In plain language, the MIT License means you can:
+            </p>
+            <ul style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                <li><strong>Use</strong> PyHtList in personal or commercial projects</li>
+                <li><strong>Modify</strong> the source code to suit your needs</li>
+                <li><strong>Distribute</strong> copies of the software (original or modified)</li>
+                <li><strong>Sublicense</strong> it under different terms</li>
+                <li><strong>Include</strong> it in proprietary software without disclosing your source code</li>
+            </ul>
+            <p>
+                The only requirement is that you include the original copyright notice and permission notice in all copies or substantial portions of the software.
+            </p>
+        </section>
+
+        <hr>
+        <p style="text-align: center; color: var(--text-muted); font-size: 14px;">
+            PyHtList Documentation — Built with care for developers.
+        </p>
+
+    </main>
+
+</div>
+</body>
+</html>
