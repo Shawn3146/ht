@@ -70,7 +70,7 @@ PyHtList can be installed directly from the source repository. There are two rec
 
 Clone the repository and install it using pip:
 
-```
+```cmd
 git clone https://gitee.com/shawn_python/ht.git
 cd ht
 pip install .
@@ -100,7 +100,7 @@ To verify that PyHtList is installed correctly, use CMD input:
 python -c "import pyhtlist"
 ```
 
-If you see <span style="color: #FF0000;">**ModuleNotFoundError: No module named 'pyhtlist'**</span>, installation failed, please reinstall.
+If you see **ModuleNotFoundError: No module named 'pyhtlist'**, installation failed, please reinstall.
 
 
 ## Quick Start
