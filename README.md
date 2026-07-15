@@ -4,8 +4,6 @@
 A Lightweight, Zero-Dependency Embedded Database Library for Python
 
 
-[PyHtList Doc](https://www.axureshow.com/project/6KWXxG5f/)
-
 ---
 
 
@@ -89,20 +87,20 @@ your-project/
 │   ├── __connect__.py
 │   ├── __cursor__.py
 │   ├── __make_token__.py
+│   ├── __csv__.py
 │   └── __make_word__.py
 └── your_script.py
 ```
 
 ### Verifying the Installation
 
-To verify that PyHtList is installed correctly, run Python and try importing it:
+To verify that PyHtList is installed correctly, use CMD input:
 
-```python
-import pyhtlist
-print(pyhtlist.connect())
+```cmd
+python -c "import pyhtlist"
 ```
 
-If you see a `Connection` object printed without errors, the installation is successful.
+If you see <span style="color: #FF0000;">**ModuleNotFoundError: No module named 'pyhtlist'**</span>, installation failed, please reinstall.
 
 
 ## Quick Start
@@ -171,13 +169,6 @@ class Connection(file='untitled.hil', encoding='utf-8')
 ```
 
 Internally, the `Connection` object is extremely lightweight — it stores only the file path and encoding, and does not hold any open file handles. The actual reading and writing of the database happens through the `Cursor` object.
-
-**Public Attributes:**
-
-| Attribute | Type | Description |
-|:---|:---:|:---|
-| `_nm` | str | Stores the database file path provided at construction time. |
-| `_ed` | str | Stores the encoding setting provided at construction time. |
 
 
 The Connection class has exactly one public method: `cursor()`. There is no `close()` method on the Connection — closing the cursor is sufficient to persist all changes to disk.
