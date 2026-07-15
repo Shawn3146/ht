@@ -1,12 +1,10 @@
-# PyHtList Documentation
-
+<h1>PyHtList Documentation</h1>
 
 
 A Lightweight, Zero-Dependency Embedded Database Library for Python
 
 
-
-Copyright © 2026 Shawn
+---
 
 
 ## Overview
@@ -771,5 +769,9 @@ with Database('safe_data.hil') as cur:
     cur.execute("insert into my_data values (&s)", ("Hello!",))
 ```
 
+---
 
-PyHtList Documentation — Built with care for developers. Copyright © 2026 Shawn
+
+<p align="center">PyHtList Documentation — Built with care for developers. </p>
+
+<p align="center">Copyright © 2026 Shawn</p>
