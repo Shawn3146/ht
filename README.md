@@ -9,42 +9,6 @@ A Lightweight, Zero-Dependency Embedded Database Library for Python
 Copyright © 2026 Shawn
 
 
-- **pagebreak**
-
-## Table of Contents
-
-1. Overview
-   1.1 Key Features
-   1.2 License
-2. Installation
-   2.1 Method 1: Install via pip from Source
-   2.2 Method 2: Direct Usage without Installation
-   2.3 Verifying the Installation
-3. Quick Start
-4. API Reference
-   4.1 connect() — Database Connection
-   4.2 Connection Class
-   4.3 Cursor — The SQL Execution Engine
-   4.4 Cursor.execute()
-   4.5 Cursor.executemany()
-   4.6 Cursor.fetchall()
-   4.7 Cursor.fetchone()
-   4.8 Cursor.close()
-5. SQL Syntax Reference
-   5.1 create table
-   5.2 insert into ... values
-   5.3 select ... from
-   5.4 update ... set
-   5.5 delete from
-   5.6 drop table
-6. Parameter Binding with &s
-7. Complete Examples
-   7.1 Task Manager
-   7.2 Simple Inventory System
-   7.3 Safe Pattern with Context Manager
-
-{pagebreak}
-
 ## Overview
 
 PyHtList is a minimal yet powerful SQL-like database library that stores data as JSON files. It provides a familiar Python DB-API 2.0 style interface — using `connect()` and `Cursor` objects — while supporting a subset of standard SQL syntax for creating tables, inserting, querying, updating, and deleting data.
@@ -99,7 +63,6 @@ In plain language, the MIT License means you can:
 
 The only requirement is that you include the original copyright notice and permission notice in all copies or substantial portions of the software.
 
-{pagebreak}
 
 ## Installation
 
@@ -141,7 +104,6 @@ print(pyhtlist.connect())
 
 If you see a `Connection` object printed without errors, the installation is successful.
 
-{pagebreak}
 
 ## Quick Start
 
@@ -172,8 +134,6 @@ cur.close()
 
 Unlike traditional SQL databases, PyHtList stores each row as a JSON array (list) within the database file. Tables are stored as named arrays in a JSON structure. This makes the database file completely human-readable when opened in any text editor.
 
-
-{pagebreak}
 
 ## API Reference
 
@@ -711,8 +671,6 @@ cur.execute("insert into inventory values (&s, &s, &s)", ("Widget", 99, 19.99))
 
 Using `&s` parameter binding helps prevent accidental SQL syntax errors when dealing with strings that contain special characters. While PyHtList's SQL subset is simple enough that SQL injection is not a traditional concern, parameter binding is still the cleanest and most reliable way to pass data.
 
-
-{pagebreak}
 
 ## Complete Examples
 
